@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Sergei Kolesnikov
+#
+# Thumbnails for camera RAW images in GNOME Files, installed into ~/.local/share/thumbnailers/
+#
+# The command has to stay on one line: Files runs thumbnailers in a sandbox that has only /usr
+# mounted, so a script of our own would not be found in there. All paths are absolute for the
+# same reason. The command
+#   1. extracts the largest preview, which Exiv2 lists last, into a temporary directory,
+#   2. rotates it like the raw file's EXIF orientation says and writes a PNG of at most the
+#      requested size, if ImageMagick is installed. Without it, the preview is copied as it is.
+[Thumbnailer Entry]
+TryExec=/usr/bin/exiv2
+Exec=/usr/bin/sh -c 'in=$1; out=$2; size=$3; tmp=$(/usr/bin/mktemp -d) || exit 1; trap "/usr/bin/rm -rf $tmp" EXIT; largest=$(/usr/bin/exiv2 -pp "$in" | /usr/bin/grep -c "^Preview "); [ "$largest" -gt 0 ] && /usr/bin/exiv2 -ep"$largest" -l "$tmp" "$in" || exit 1; preview=$(echo "$tmp"/*); orientation=$(/usr/bin/exiv2 -K Exif.Image.Orientation -Pv "$in"); [ -z "$orientation" ] || /usr/bin/exiv2 --force -M "set Exif.Image.Orientation $orientation" "$preview"; [ -x /usr/bin/magick ] && /usr/bin/magick "$preview" -auto-orient -resize "${size}x${size}>" "PNG:$out" && exit 0; /usr/bin/cp -- "$preview" "$out"' sh %i %o %s
+MimeType=image/x-adobe-dng;image/x-canon-cr2;image/x-canon-cr3;image/x-epson-erf;image/x-fuji-raf;image/x-hasselblad-3fr;image/x-hasselblad-fff;image/x-kodak-dcr;image/x-kodak-k25;image/x-kodak-kdc;image/x-leaf-mos;image/x-mamiya-mef;image/x-minolta-mrw;image/x-nikon-nef;image/x-nikon-nrw;image/x-olympus-orf;image/x-panasonic-rw;image/x-panasonic-rw2;image/x-pentax-pef;image/x-phaseone-iiq;image/x-samsung-srw;image/x-sinar-sti;image/x-sony-arw;image/x-sony-sr2;image/x-sony-srf;
