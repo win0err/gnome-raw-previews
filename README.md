@@ -14,8 +14,10 @@ It works with every RAW format [Exiv2](https://exiv2.org/) can read previews fro
 
 ## Installation
 
-Clone [the RAW Previews repository](https://github.com/win0err/gnome-raw-previews), navigate to the cloned directory and run:
+Clone this repository, navigate to the cloned directory and run:
 ```bash
+$ git clone https://github.com/win0err/gnome-raw-previews.git
+$ cd gnome-raw-previews
 $ make install
 ```
 Both files go into `~/.local/share`. No root needed.
