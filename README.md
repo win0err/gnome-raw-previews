@@ -9,8 +9,7 @@ It works with every RAW format [Exiv2](https://exiv2.org/) can read previews fro
 - GNOME 51 or newer. Older versions aren't supported.
   Tested on Fedora 45 with Sushi 51.2 and Files 51.1.
 - [Exiv2](https://exiv2.org/), the only dependency: `sudo dnf install exiv2`
-- ImageMagick, optional. Without it, thumbnails of vertical shots are sideways. \
-  Exiftool doesn't help there: it edits metadata instead of pixels.
+- ImageMagick, optional. Without it, thumbnails of vertical shots are sideways: `sudo dnf install ImageMagick`
 
 ## Installation
 
